@@ -5,6 +5,7 @@ Welcome to the AufScript wiki!
 * [内存访问](./内存访问)
 * [分支结构](./分支结构)
 * [循环结构](./循环结构)
+* [三种跳转结构](./三种跳转结构)
 # 案例
 * [算术运算](./example-calculation)
 # 指令参数表
