@@ -4,6 +4,7 @@ Welcome to the AufScript wiki!
 * [行与行内结构](./行与行内结构)
 * [内存访问](./内存访问)
 * [分支结构](./分支结构)
+* [循环结构](./循环结构)
 # 案例
 * [算术运算](./example-calculation)
 # 指令参数表
