@@ -25,3 +25,12 @@ if @acc < 10000 jmp :loo
 gettimer @tim
 if @tim > 1000 print "测试耗时大于1000毫秒，具体为", @tim, "毫秒" else print "测试通过"
 ```
+
+# 延时
+## 计时休眠
+
+## 候时休眠
+
+# 日期与时间
+
+# 耗时分析
