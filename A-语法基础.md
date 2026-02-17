@@ -267,22 +267,32 @@ unvar i
 ## 5.2 条件循环
 将累加变量替换成一般的变量即可：
 ``` asm
-var int i 4
-var int r 1
+var string s 20
+var int l 4
 
-mov @i, 1
+mov @s, "AufScript"
 while_loop:
-  add @i, 1
-  rand @r
-  if @r < 3 print @i, " "
-if @i < 50 jmp :while_loop
+  println @s
+  len @s, @l
+  sub @l, 1
+  mid @s, 1, @l
+if "A" in @s jmp :while_loop
 
-unvar i
-unvar r
+unvar s
+unvar l 
 ```
-输出（随机结果）：
+输出：
 ``` text
-4 5 10 11 12 13 14 15 20 25 29 33 34 37 38 39 41 43 45 48 
+AufScript
+AufScrip
+AufScri
+AufScr
+AufSc
+AufS
+Auf
+Au
+A
+
 ```
 
 # 6 三种跳转结构
