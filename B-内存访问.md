@@ -33,7 +33,7 @@ println #20[12]
 AufScriptString
 ```
 
-## 十六进制赋值与显示
+### 十六进制赋值与显示
 在`mov`等指令的参数中写带有`H`结尾的数字，可以解析为十六进制数值，使用`hex`和`hexln`可以查看内存的十六进制数值：
 ``` asm
 mov $4[0], 7FFFH
@@ -66,7 +66,7 @@ AufScriptString
 0000000000417566536372697074537472696E67
 ```
 
-## 二进制赋值与显示
+### 二进制赋值与显示
 在`mov`等指令的参数中写带有`B`结尾的数字，可以解析为二进制数值，使用`bin`和`binln`可以查看内存的二进制数值：
 ``` asm
 mov $2[32], 255
@@ -86,7 +86,8 @@ binln ~4[34]
 01000001110101010010000000000000
 ```
 
-# 地址宏定义
+# 地址变量
+## 创建地址变量
 直接通过内存头地址和长度访问内存不利于可读性，因此可以通过`define`方法创建宏定义，用一个字符串表示一段内存地址，称为地址变量。
 ``` asm
 define a, #8[0]
@@ -100,7 +101,8 @@ println @c
 ``` text
 12345678ABCDEFGH
 ```
-变量定义后可以使用`deflist`查看，还可以通过`ifdef`和`ifndef`判断是否有定义后选择跳转。还可以通过`rendef`和`deldef`重命名和删除变量定义。
+## 判断地址变量是否存在
+变量定义后可以使用`deflist`查看，还可以通过`ifdef`和`ifndef`判断是否有定义后选择跳转。
 ``` asm
 deflist a
 define a, #4[4]
@@ -111,16 +113,33 @@ define c, #16[0]
 fill @c, 65
 fill @a, 64
 println @c
-deflist a
-deldef a
-deflist a
+deflist a 
 ```
 输出：
 ``` text
 找不到a的定义。
-AAAAAAAA@@@@AAAA
+AAAA@@@@AAAAAAAA
 a = #"@@@@@@@@@@@@@@@D|@@@@@@@@@@@@@@@D"
-找不到a的定义。
 ```
 
-
+## 重命名和删除地址变量
+还可以通过`rendef`和`deldef`重命名和删除变量定义。
+``` asm
+define a, #4[0]
+deflist a
+mov @a, "aufs"
+rendef a, new_a
+println @new_a
+deflist a
+deflist new_a
+deldef new_a
+deflist new_a
+```
+输出：
+``` text
+a = #"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@@D"
+aufs
+找不到a的定义。
+new_a = #"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@@D"
+找不到new_a的定义。
+```
