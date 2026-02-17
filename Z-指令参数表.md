@@ -33,7 +33,7 @@
 |fill|r, <r$>|将r$赋值给r的每一个字节||
 |rand|r, <r$>|将不大于r$的随机数赋值给r的每一个字节||
 |swap|r|将r的字节序倒置||
-|if|data op data [cmd_yea] else [cmd_nay]|无条件跳转至:label的下一行||
+|if|data op data [cmd_yea]<br>else [cmd_nay]|无条件跳转至:label的下一行||
 |jmp|:label|无条件跳转至:label的下一行||
 |loop|:label, <$>|跳转至:label的下一行<$>次后执行下一条，所以实际结果会比给定数字多循环一次||
 |load|filename|跳转至给定文件脚本的第一行，并压栈当前行||
