@@ -107,7 +107,7 @@ AAAAAAAAAAAAAAAA
 ``` asm
 fill @ram_all, 0 
 ```
-### 随机填充
+### 2.1.2 随机填充
 使用`rand`随机填充给定的内存空间，需要注意这种随机填充不能作为随机浮点数的生成方法。
 ``` asm
 define a, $16[0]
