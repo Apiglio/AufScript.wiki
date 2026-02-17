@@ -87,7 +87,25 @@ binln ~4[34]
 
 # 2 内存操作
 ## 2.1 内存填充
-
+使用`fill`指令将第2个参数的字节值填充至第1个参数的整段内存。
+``` asm
+fill $16[0], 0
+println $16[0]
+fill $16[0], 255
+hexln $16[0]
+fill #16[0], 65
+println #16[0]
+```
+输出：
+``` text
+0
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+AAAAAAAAAAAAAAAA
+```
+使用`@ram_all`参数可以指定整个工作区内存，因此使用以下代码可以将所有可用内存归零以便使用：
+``` asm
+fill @ram_all, 0 
+```
 ## 2.2 内存转置
 
 ## 2.3 内存位运算
