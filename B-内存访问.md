@@ -87,6 +87,7 @@ binln ~4[34]
 
 # 2 内存操作
 ## 2.1 内存填充
+### 2.1.1 值填充
 使用`fill`指令将第2个参数的字节值填充至第1个参数的整段内存。
 ``` asm
 fill $16[0], 0
@@ -106,9 +107,35 @@ AAAAAAAAAAAAAAAA
 ``` asm
 fill @ram_all, 0 
 ```
+### 随机填充
+使用`rand`随机填充给定的内存空间，需要注意这种随机填充不能作为随机浮点数的生成方法。
+``` asm
+define a, $16[0]
+hexln @a
+rand @a
+hexln @a 
+```
+输出：
+``` text
+00000000000000000000000000000000
+42022B22B362C50921EF64C53DD2F7BE
+```
 ## 2.2 内存转置
-
+使用`swap`指令将给定内存值进行倒序，用于大端序和小端序之间的转换。
+``` asm
+define a, $8[0]
+rand @a
+hexln @a
+swap @a
+hexln @a
+```
+输出：
+``` text
+A8C4EF7AB9E1BBDD
+DDBBE17AB9EFC4A8
+```
 ## 2.3 内存位运算
+AufScript提供以下六种位运算：**与 and**、**或 or**、**非 not **、**异或 xor**、**左移 shl**和**右移 shr**。以下以异或为例：
 ``` asm
 define a, $4[0]
 define b, $4[4]
