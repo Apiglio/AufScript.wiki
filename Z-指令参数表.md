@@ -35,11 +35,11 @@
 |swap|r|将r的字节序倒置||
 |if|data op data [cmd_yea]<br>else [cmd_nay]|无条件跳转至:label的下一行||
 |jmp|:label|无条件跳转至:label的下一行||
-|loop|:label, <$>|跳转至:label的下一行<$>次后执行下一条，所以实际结果会比给定数字多循环一次||
+|loop|:label, <$>|跳转至:label的下一行<$>次后执行下一条||
 |load|filename|跳转至给定文件脚本的第一行，并压栈当前行||
 |call|:label|跳转至:label的下一行，并将当前行压栈||
 |ret|-|从栈中取出行地址跳转至其下一行||
-|fend|-|结束当前脚本文件，退出至load的下一行，无上一层脚本文件时结束程序||
+|fend|-|结束当前脚本文件，退出至load的下一行||
 |halt|-|强制结束程序||
 |end|-|根据栈的情况选择执行ret,fend或halt||
 |sleep|<r$>|原地等待<r$>毫秒||
