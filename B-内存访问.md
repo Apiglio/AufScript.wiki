@@ -170,13 +170,17 @@ new_a = #"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@@D"
 AufScript允许地址变量按照特定规则修改自己代表的内存位置，具体分为四类：**位移**、**偏移**、**拓展**和**压缩**。
 ## 4.1 地址位移
 pshl @var, byte  定义指针左位移byte个字节
+
 pshr @var, byte  定义指针右位移byte个字节
 ## 4.2 地址偏移
 pofl @var, n     以定义指针宽度为基准向左偏移n个单位
+
 pofr @var, n     以定义指针宽度为基准向右偏移n个单位
 ## 4.3 地址拓展
 pexl @var, byte  定义指针向左拓展byte个字节
+
 pexr @var, byte  定义指针向右拓展byte个字节
 ## 4.4 地址压缩
 pcpl @var, byte  定义指针向左压缩byte个字节
+
 pcpr @var, byte  定义指针向右压缩byte个字节
