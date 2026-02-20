@@ -92,3 +92,43 @@ unvar num
 ``` text
 7F7E7D7C7B7A797877767574737271706F6E6D6C6B6A696867666564636261605F5E5D5C5B5A595857565554535251504F4E4D4C4B4A494847464544434241403F3E3D3C3B3A393837363534333231302F2E2D2C2B2A292827262524232221201F1E1D1C1B1A191817161514131211100F0E0D0C0B0A09080706050403020100
 ```
+
+### 将N的平方写入数组后统一读取输出
+``` asm
+fill @ram_all, 0
+
+var int arr 128
+var int a 4
+var int b 4
+mov a, 0
+
+dupdef arr, c1
+ptrmr c1 4
+loo_1:
+  mov  b, a
+  mul  b, b
+  mov  c1, b
+  add  a, 1
+  pofr c1, 1
+loop :loo_1, 31
+deldef c1
+
+println "数组赋值完成"
+
+dupdef arr, c2
+ptrmr c2 4
+loo_2:
+  print c2, ", "
+  pofr c2, 1
+loop :loo_2, 31
+deldef c2
+
+unvar arr
+unvar a
+unvar b
+```
+输出：
+``` text
+数组赋值完成
+0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625, 676, 729, 784, 841, 900, 961, 
+```
