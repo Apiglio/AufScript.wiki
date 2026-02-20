@@ -65,3 +65,30 @@ unvar numerator
 ``` text
 3.142591654339540
 ```
+
+# 数组访问
+### 在连续空间创建递增数列
+``` asm
+fill @ram_all, 0
+
+var int arr 128
+var int num 1
+mov num, 0
+
+dupdef arr, cursor
+ptrmr cursor 1
+loo:
+  mov  cursor, num
+  add  num, 1
+  pofr cursor, 1
+loop :loo, 127
+deldef cursor
+
+hexln arr
+unvar arr
+unvar num
+```
+输出：
+``` text
+7F7E7D7C7B7A797877767574737271706F6E6D6C6B6A696867666564636261605F5E5D5C5B5A595857565554535251504F4E4D4C4B4A494847464544434241403F3E3D3C3B3A393837363534333231302F2E2D2C2B2A292827262524232221201F1E1D1C1B1A191817161514131211100F0E0D0C0B0A09080706050403020100
+```
