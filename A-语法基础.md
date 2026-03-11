@@ -91,7 +91,7 @@ AAAA
 ```
 
 # 3 变量
-变量是带有名字的内存地址，这一部分只涉及最基础的变量创建与使用，`var`和`unvar`指令本质上是带有占用判断的`define`和`deldef`，这是因为AufScript的变量本质上是内存位置的宏定义。宏定义的内容在后文介绍。
+变量是带有名字的内存地址，这一部分只涉及最基础的变量创建与使用，`var`和`unvar`指令本质上是带有占用判断的`define`和`deldef`，这是因为AufScript的变量本质上是内存位置的宏定义。变量是具有防碰撞机制的内存位置宏定义，宏定义的概念不属于基础语法，参见[B 内存访问](./B%20内存访问)部分。
 ## 3.1 变量类型
 AufScript提供三类变量类型：**整型**、**浮点型**和**字符串型**，三类变量的长度都需要人为规定内存实际大小。整型数和浮点数以小端序存储，整型数强制为有符号整型数，浮点数符合IEEE754标准；字符串以大端序存储，字符串以内存地址的末尾结束，如果有"\0"则提前结束。
 ## 3.2 变量创建
@@ -114,23 +114,23 @@ unvar num
 ```
 
 ## 3.4 变量使用
-以变量为参数需要使用`@+变量名`的形式，例如以下代码：
+变量可以作为指令的参数，例如以下代码：
 ``` asm
-mov @num, 12
-print @num
+mov num, 12
+print num
 ```
 ### 3.4.1 变量赋值与显示
 使用`mov`指令可以实现变量的赋值，使用`print`或`println`指令可以将变量值输出在屏幕上：
 ``` asm
 var float f 8
-mov @f, 12.345
-println @f
-mov @f, 2.43e-2
-println @f
-mov @f, B.7FH
-println @f
-mov @f, 10.00101010B
-println @f
+mov f, 12.345
+println f
+mov f, 2.43e-2
+println f
+mov f, B.7FH
+println f
+mov f, 10.00101010B
+println f
 unvar f         
 ```
 输出：
@@ -145,11 +145,11 @@ unvar f
 ``` asm
 var int a 4
 var int b 4
-mov @a, 42
-mov @b, 6
-println "a=", @a " b=", @b
-mov @a, @b
-println "a=", @a " b=", @b
+mov a, 42
+mov b, 6
+println "a=", a " b=", b
+mov a, b
+println "a=", a " b=", b
 unvar a
 unvar b         
 ```
@@ -164,11 +164,11 @@ AufScript提供一类指令用于变量之间的计算，包括整型数和浮�
 ``` asm
 var int a 4
 var int b 4
-mov @a, 7
-mov @b, 6
+mov a, 7
+mov b, 6
 calc_again:
-  println "a=", @a " b=", @b
-  add @a, @b
+  println "a=", a " b=", b
+  add a, b
 loop :calc_again, 3
 unvar a
 unvar b             
@@ -185,14 +185,14 @@ a=25 b=6
 var char line 10
 var char letter 1
 var int num 4
-mov @line, ""
-mov @num, 0
+mov line, ""
+mov num, 0
 loo:
-  str @letter, @num
-  cat @line, @letter
-  add @num, 1
+  str letter, num
+  cat line, letter
+  add num, 1
 loop :loo, 9
-print @line
+print line
 unvar line
 unvar letter
 unvar num
@@ -209,11 +209,11 @@ unvar num
 ``` asm
 var string s1 16
 var string s2 16
-mov @s1 "Script"
-mov @s2 "AufScript"
-if @s1 in @s2 println "包含" else println "不包含"
-mov @s1 "script"
-if @s1 in @s2 println "包含" else println "不包含"
+mov s1 "Script"
+mov s2 "AufScript"
+if s1 in s2 println "包含" else println "不包含"
+mov s1 "script"
+if s1 in s2 println "包含" else println "不包含"
 unvar s1
 unvar s2
 ```
@@ -226,12 +226,12 @@ unvar s2
 `if`指令行中`else`前后的代码仅支持一行，如果需要实现多行分支，需要借助跳转代码：
 ``` asm
 var string filename, 256
-mov @filename "aufscript"
-if ".auf" in @filename jmp :skip
-cat @filename, ".auf"
+mov filename "aufscript"
+if ".auf" in filename jmp :skip
+cat filename, ".auf"
 println "文件名无.auf后缀，已自动追加"
 skip:
-println @filename
+println filename
 unvar filename
 ```
 输出：
@@ -241,7 +241,7 @@ aufscript.auf
 ```
 如果修改第2行为：
 ``` asm
-mov @filename "aufscript.auf"
+mov filename "aufscript.auf"
 ```
 将直接输出：
 ``` text
@@ -253,11 +253,11 @@ aufscript.auf
 在循环体末尾自增1的经典循环实现方法：
 ``` asm
 var int i 4
-mov @i, 0
+mov i, 0
 for_loop:
-  print @i, " "
-  add @i, 1
-if @i < 10 jmp :for_loop
+  print i, " "
+  add i, 1
+if i < 10 jmp :for_loop
 unvar i
 ```
 输出：
@@ -270,13 +270,13 @@ unvar i
 var string s 20
 var int l 4
 
-mov @s, "AufScript"
+mov s, "AufScript"
 while_loop:
-  println @s
-  len @s, @l
-  sub @l, 1
-  mid @s, 1, @l
-if "A" in @s jmp :while_loop
+  println s
+  len s, l
+  sub l, 1
+  mid s, 1, l
+if "A" in s jmp :while_loop
 
 unvar s
 unvar l 
@@ -308,7 +308,7 @@ print "C "
 ``` text
 B C 
 ```
-或者使用@line语法
+或者使用`@line[n]`语法：
 ``` asm
 jmp @line[+2]
 print "A "
@@ -325,19 +325,19 @@ B C
 ``` asm
 var string name, 12
 var string surname, 12
-mov @name, "张三"
+mov name, "张三"
 call :hello_name
-mov @name, "李四"
+mov name, "李四"
 call :hello_name
 unvar name
 unvar surname
 end
 
 hello_name:
-  print "您好，", @name, "！"
-  mov @surname, @name
-  mid @surname, 1, 3
-  println "您姓", @surname, "。"
+  print "您好，", name, "！"
+  mov surname, name
+  mid surname, 1, 3
+  println "您姓", surname, "。"
 ret
 ```
 输出：
