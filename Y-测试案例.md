@@ -132,3 +132,49 @@ unvar b
 数组赋值完成
 0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625, 676, 729, 784, 841, 900, 961, 
 ```
+
+# 文件操作
+### 自定义流文件写入
+文件格式：前4个字节为`TEST`，4~7字节为双字整型数，存储之后的数据长度。
+数据内容：从0开始步长为1的递增数据，长度128字节。
+``` asm
+define lenData, 128
+var int lenFile, 4
+mov lenFile, lenData
+add lenFile, 8
+
+var char imgFile, lenFile
+var int acc, 4
+
+dupdef imgFile, dw_0
+ptrmr dw_0, 4
+dupdef dw_0, dw_1
+pofr dw_1, 1
+castdef dw_1, int
+mov dw_0, "TEST"
+mov dw_1, lenData
+
+deldef dw_0
+deldef dw_1
+
+dupdef imgFile, cursor
+ptrmr cursor, 1
+pofr cursor, 8
+mov acc, 0
+data_loop:
+  fill cursor, acc
+  pofr cursor, 1
+  add acc, 1
+if acc < lenData jmp :data_loop
+
+file.write imgFile, "L:/test.bin"
+hexln imgFile
+println "Done"
+unvar lenFile
+unvar imgFile
+unvar acc
+```
+输出文件字节序：
+``` text
+54 45 53 54 80 00 00 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F 60 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 7B 7C 7D 7E 7F
+```
