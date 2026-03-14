@@ -111,23 +111,24 @@ fill @ram_all, 0
 使用`rand`随机填充给定的内存空间，需要注意这种随机填充不能作为随机浮点数的生成方法。
 ``` asm
 define a, $16[0]
-hexln @a
-rand @a
-hexln @a 
+rand a
+hexln a
+rand a
+hexln a 
 ```
 输出：
 ``` text
-00000000000000000000000000000000
+C78F46DF4A69347FA133D88275614224
 42022B22B362C50921EF64C53DD2F7BE
 ```
 ## 2.2 内存转置
 使用`swap`指令将给定内存值进行倒序，用于大端序和小端序之间的转换。
 ``` asm
 define a, $8[0]
-rand @a
-hexln @a
-swap @a
-hexln @a
+rand a
+hexln a
+swap a
+hexln a
 ```
 输出：
 ``` text
@@ -139,12 +140,12 @@ AufScript提供以下六种位运算：**与 and**、**或 or**、**非 not **�
 ``` asm
 define a, $4[0]
 define b, $4[4]
-rand @a
-rand @b
-binln @a
-binln @b
-xor @a @b
-binln @a
+rand a
+rand b
+binln a
+binln b
+xor a, b
+binln a
 ```
 输出：
 ``` text
@@ -160,13 +161,13 @@ binln @a
 define a, #8[0]
 define b, #8[8]
 define c, #16[0]
-mov @a, "ABCDEFGH"
-mov @b, "12345678"
-println @c
+mov a, "ABCDEFGH"
+mov b, "12345678"
+println c
 ```
 输出：
 ``` text
-12345678ABCDEFGH
+ABCDEFGH12345678
 ```
 ## 3.2 判断宏定义是否存在
 创建宏定义后可以使用`deflist`查看，还可以通过`ifdef`和`ifndef`判断是否有定义后选择跳转。
@@ -177,9 +178,9 @@ ifdef a, :skip
 define a, #8[4]
 skip:
 define c, #16[0]
-fill @c, 65
-fill @a, 64
-println @c
+fill c, 65
+fill a, 64
+println c
 deflist a 
 ```
 输出：
@@ -188,6 +189,8 @@ deflist a
 AAAA@@@@AAAAAAAA
 a = #"@@@@@@@@@@@@@@@D|@@@@@@@@@@@@@@@D"
 ```
+
+注：`deflist a`显示的是解释器硬解析后的内存地址形式，不同解释器可能有区别。
 
 ## 3.3 重命名和删除宏定义
 还可以通过`rendef`和`deldef`重命名和删除宏定义。
@@ -210,6 +213,8 @@ aufs
 new_a = #"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@@D"
 找不到new_a的定义。
 ```
+
+注：`deflist a`显示的是解释器硬解析后的内存地址形式，不同解释器可能有区别。
 
 ## 3.4 地址变量
 地址变量是一类特殊的宏定义，它有专门的占用管理，因此不需要人工设置内存的位置，创建地址变量只需要类型和长度。使用`var`创建地址变量，使用`unvar`删除地址变量。
