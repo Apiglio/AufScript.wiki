@@ -319,7 +319,37 @@ aufscript.auf
 
 ## 4.3 if-else结构
 
-`if`是一个具有行内结构指令，通用的结构为：`if` `v1` `op` `v2` [yea] `else` [nay]。
+`if`是一个具有行内结构指令，通用的结构为：`if v1 op v2 [yea] else [nay]`，其中`v1 op v2`是比较表达式，占用3个参数位置，比较运算符`op`的列表见前文**1.4.1 运算符**小节 。这三个参数之后一直到`else`之前为**真分支**，else之后为**假分支**，分支只能是一个指令，通常是`jmp`或`call`，也可以是其他指令。如果分支中有`if`可以嵌套解析，但必须确保`if`和`else`一一对应。
+
+``` asm
+define a, $1[0]
+mov a, 1
+loo:
+  if a > 3 if a > 5 print "A" else print "B" else if a > 5 print "C" else print "D"
+  add a, 1
+loop :loo, 5
+```
+
+输出：
+
+``` text
+DDDBBA
+```
+
+虽然`if ... else`支持嵌套，但这种做法会占用大量参数并且有悖于按行执行的整体风格，因此建议仅在有限的场景下谨慎使用，非嵌套的`if ... else`可以只包含一个分支：
+
+``` asm
+define a, $1[0]
+mov a, 42
+if a > 50 println "a>50"
+if a > 50 else println "a<=50"
+```
+
+输出：
+
+``` text
+a<=50
+```
 
 # 5 变量循环结构
 
