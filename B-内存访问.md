@@ -381,11 +381,22 @@ castdef m3, float
 输出：
 
 ``` text
-
 [In "" Line 4]  castdef m2 float
 警告：宏定义m2不是内存地址，无法修改内存类型
 [In "" Line 6]  castdef m3 float
 警告：宏定义m3不是内存地址，无法修改内存类型
+```
+
+指令`castdef`可以用于创建复杂字节布局的文件。例如在一个很长的字节流中写入一个数值信息：
+
+``` asm
+
+```
+
+输出：
+
+``` text
+
 ```
 
 # 4 地址操作
