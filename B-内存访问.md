@@ -18,7 +18,7 @@ $10H[10H] ;开始于0x10的长度为0x10的整型数；
 
 ``` asm
 $size[head]     ;从head开始的size个字节长度整型数
-~8[cursor]      ;从head开始的8个字节长度浮点型，即IEEE754规定的binary64；
+~8[cursor]      ;从cursor开始的8个字节长度浮点型，即IEEE754规定的binary64；
 #lenData[0]     ;从0开始的长度为lenData的字符串；
 ```
 
