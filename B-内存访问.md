@@ -390,13 +390,33 @@ castdef m3, float
 指令`castdef`可以用于创建复杂字节布局的文件。例如在一个很长的字节流中写入一个数值信息：
 
 ``` asm
+var char stream, 28
+mov stream, "X=DDDD,Y=DDDD,Z=DDDD,M=DDDD."
 
+//从stream定义中创建长度为4的整型数并向右位移2字节
+dupdef stream, cursor
+castdef cursor, int
+ptrmr cursor, 4
+pshr cursor, 2
+
+//随机赋值X, Y, Z, M
+assign_xyzm:
+  rand cursor
+  pshr cursor, 7
+loop :assign_xyzm, 3
+
+//检验结果
+println stream
+hexln stream
+
+unvar stream
 ```
 
 输出：
 
 ``` text
-
+X=?勆,Y=廖*?Z=_?M=錣?.
+583DE53284C92C593DC1CE2AC52C5A3D1B185FDA2C4D3DE559EB072E
 ```
 
 # 4 地址操作
