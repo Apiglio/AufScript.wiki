@@ -347,6 +347,47 @@ b = $"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@@H"
 nb = $"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@@H"
 ```
 
+## 3.6 宏定义改型
+
+表示内存地址的宏定义可以通过`castdef`修改内存地址的数据类型，因为改类型不涉及地址变化，所以变量和一般的地址宏定义都可以修改类型：
+
+``` asm
+var char mem, 4
+mov mem, "42"
+castdef mem, int
+println mem
+hexln mem
+unvar mem
+```
+
+输出：
+
+``` text
+12852
+34320000
+```
+
+如果给定的宏定义不是内存地址，就会报错：
+
+``` asm
+define m1, $4[0]
+castdef m1, float
+define m2, 1000
+castdef m2, float
+define m3, "test"
+castdef m3, float
+```
+
+输出：
+
+``` text
+
+[In "" Line 4]  castdef m2 float
+警告：宏定义m2不是内存地址，无法修改内存类型
+[In "" Line 6]  castdef m3 float
+警告：宏定义m3不是内存地址，无法修改内存类型
+```
+
 # 4 地址操作
 
 AufScript允许地址变量按照特定规则修改自己代表的内存位置，具体分为五类：**截取**、**位移**、**偏移**、**拓展**和**压缩**。
