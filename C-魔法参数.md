@@ -21,7 +21,7 @@ hexln $4[4125]
 
 ## 1.3 @self_id
 
-<font background=#007f00 color=#ffffff>需要任务模块</font>
+<span style="background: #007f00; color:#ffffff">需要任务模块</span>
 
 返回当前正在执行任务的ID。
 
