@@ -19,6 +19,22 @@ hexln $4[4125]
 
 返回`true`或`false`，表示当前解释器在执行出错时是否中止运行。
 
+## 1.3 @self_id
+
+<font background=#007f00 color=#ffffff>需要任务模块</font>
+
+返回当前正在执行任务的ID。
+
+``` asm
+println @self_id 
+```
+
+输出：
+
+``` text
+{0AC93496-BDBD-461D-BBF7-398B8864DAA9}
+```
+
 # 2 地址偏移参数
 
 ## 2.1 @line[n]
