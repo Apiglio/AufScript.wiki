@@ -28,19 +28,19 @@ unvar taskId
 
 ``` asm
 var char msg_send, 128
-var char msg_get,  128
+var char msg_read,  128
 mov msg_send, "这是一条经由任务模块传递的消息"
-mov msg_get,  "消息未收到"
+mov msg_read,  "消息未收到"
 
 task.enable
-println msg_get
+println msg_read
 task.send msg_send, @self_id
-task.read msg_get
-println msg_get
+task.read msg_read
+println msg_read
 task.disable
 
 unvar msg_send
-unvar msg_get
+unvar msg_read
 ```
 
 输出：
@@ -49,6 +49,80 @@ unvar msg_get
 消息未收到
 这是一条经由任务模块传递的消息
 ```
+
+## 1.3 消息队列
+
+任务接收消息后只会将接收到的消息存在队列中，只有执行`task.read`时取出最早的一条。如果消息队列容量达到上限，新的消息内容将被丢弃。如果队列中没有消息，执行`task.read`时不会有内存操作。
+
+``` asm
+var char msg_send, 128
+var char msg_read,  128
+
+task.enable
+mov msg_send, "AAA"
+task.send msg_send, @self_id
+mov msg_send, "BBB"
+task.send msg_send, @self_id
+
+mov msg_read, ""
+task.read msg_read
+println msg_read
+task.read msg_read
+println msg_read
+task.read msg_read
+println msg_read
+task.disable
+
+unvar msg_send
+unvar msg_read
+```
+
+输出：
+
+``` text
+AAA
+BBB
+BBB
+```
+
+# 1.4 等待获取消息
+
+使用`task.wait`指令可以让当前脚本原地等待，直到消息队列中接收到消息时跳转至给定的标签。
+
+``` asm
+ifdef msg @line[+2]
+var char msg, 128
+
+task.enable
+mov msg, "AAA"
+task.send msg, @self_id
+mov msg, "BBB"
+task.send msg, @self_id
+
+task.wait :proc_msg
+task.wait :proc_msg
+task.wait :proc_msg
+
+task.disable
+
+unvar msg
+println "结束"
+end
+
+proc_msg:
+  task.read msg
+  println "收到消息：", msg
+  sleep 1000
+ret
+```
+
+输出（持续等待不会输出“结束”）：
+
+``` text
+收到消息：AAA
+收到消息：BBB
+```
+
 
 # 2 自身参数传递
 
