@@ -62,6 +62,34 @@ abs(104) = 104
 abs(-43) = 43
 abs(-9) = 9
 ```
+
+## 2.2 @next[query]和@prev[query]
+
+同样出于节约标签命名的目的，以及提供额外的跳转可读性，AufScript可以通过`@next[]`和`@prev`指代当前行向后或向前符合条件的第一行行地址。
+
+``` asm
+var int a
+loo:
+  if a == 7 jmp @next[add]
+  print a
+  print " "
+  add a, 1
+if a < 12 jmp :loo
+unvar a
+```
+
+输出：
+
+``` text
+0 1 2 3 4 5 6 8 9 10 11 
+```
+
+方括号内的检索语法规则如下：
+
+`label:`——查找第一个完全匹配的标签行；
+
+`func`——查找第一个指令名为func的指令行。
+
 # 3 非魔法参数：静态宏定义
 
 ## 3.1 单次宏定义
