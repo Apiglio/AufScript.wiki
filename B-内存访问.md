@@ -356,6 +356,18 @@ define gm, #32[32], -global
 
 宏定义同名时优先解析为局部宏定义。
 
+``` asm
+define macro "这是全局宏定义", -global
+define macro "这是局部宏定义"
+println macro
+```
+
+输出：
+
+``` text
+这是局部宏定义
+```
+
 # 4 地址变量
 
 ## 4.1 地址变量是特殊的宏定义
