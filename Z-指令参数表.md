@@ -64,3 +64,15 @@
 |gettimestr|r#|将当前时间保存成字符串|[参数说明](./M-时间模块)|
 |file.read|r, filename|将文件内容读取到r||
 |file.write|r, filename|将r的字节内容写入文件内||
+
+# 指令用法索引
+
+## A
+
+## O
+
+### of
+
+### os
+
+
