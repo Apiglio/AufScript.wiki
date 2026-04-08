@@ -136,6 +136,19 @@
 
 `hexln a`——在屏幕中输出变量`a`的十六进制值，并换行。
 
+## I
+
+### ifdef / ifndef
+
+`ifdef aaa, :label_1`——如果有局部宏定义aaa，则跳转到`label_1:`的下一行；
+
+`ifdef aaa, :label_1, -global`——如果有全局宏定义aaa，则跳转到`label_1:`的下一行；
+
+`ifdef ccc, @line[+2]`——如果有局部宏定义ccc，则跳转到后2行；
+
+`ifndef ttt, @prev[define], -global`——如果没有全局宏定义t，则跳转到向上查找到的第一个define；
+
+
 ## J
 
 ### jmp
