@@ -303,39 +303,87 @@ println "definition = ", definition
 
 ``` text
 definition = 定义
-definition = definition
+[In "L:/test.auf" Line 1]  println "definition = ", definition
+警告：未找到定义definition，代码未执行！
 ```
 
-以上代码中，第一次执行`load`后由于有定义definition，指令println返回定义的值`定义`；第二次由于定义已删除，因此按字符串数据格式解析变量名为字符串。
+以上代码中，第一次执行`load`后由于有定义`definition`，指令`println`返回定义的值`"定义"`；第二次由于定义已删除，找不到名为`definition`的宏定义，因此参数解析错误代码未执行。
 
 ### 3.4.2 全局宏定义
 
-在创建和删除变量时追加`-global`参数可以创建、释放全局宏定义，并行的代码执行任务之间共用一个宏定义表，但是多线程间相同的内存地址定义指向的是两个线程内部的内存位置。
+在创建和删除变量时追加`-global`参数可以创建、释放全局宏定义，并行的任务之间共用一个宏定义表，由于并行任务之间使用不同的内存区域。
 
 ``` asm
 [线程A]
-define v, $8[16], -global
-fill v, 0
+define g, "这是全局立即数", -global
+define l, "这是局部立即数"
 
 [线程B]
-rand v, 255
-println v
-
-[线程A]
-define v, $8[16], -global
-hexln v
+println g
+println l
 
 ```
 
 输出：
 
 ``` text
-
+[线程B]
+这是全局立即数
+[In "" Line 2]  println l
+警告：未找到定义l，代码未执行！
 ```
+
+不同任务之间相同的内存地址表述并不共用内存，因此全局宏定义不允许定义内存地址，只能用于立即数、指令名和运算符的宏定义。
+
+``` asm
+define global_var, $100[0], -global
+```
+
+输出：
+
+``` text
+[In "" Line 1]  define global_var $"@@@@@@@@@@@@@@@@|@@@@@@@@@@@@@@FD" -global
+警告：不能将内存地址或行地址定义为全局宏定义
+```
+
 
 ### 3.4.3 作用域优先级
 
-宏定义同名时优先解析为局部宏定义。
+参数解析时，同一个宏定义名在局部和全局都有定义时优先解析局部宏定义。
+
+``` asm
+define aa, "这是全局宏定义", -global
+define aa, "这是局部宏定义"
+println aa
+```
+
+输出：
+
+``` text
+这是局部宏定义
+```
+
+判断是否存在定义时，如无指定`-global`参数，默认判断局部宏定义，加`-global`参数时只判断全局宏定义。
+
+``` asm
+define gb, "这是全局宏定义"
+define lc, "这是局部宏定义"
+ifndef gb, @line[+2], -global
+println "找到全局gb"
+ifndef gb, @line[+2]
+println "找到局部gb"
+ifndef lc, @line[+2], -global
+println "找到全局lc"
+ifndef lc, @line[+2]
+println "找到局部lc" 
+```
+
+输出：
+
+``` text
+找到局部gb
+找到局部lc
+```
 
 # 4 地址变量
 
