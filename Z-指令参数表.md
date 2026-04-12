@@ -212,6 +212,18 @@
 
 `fend`——退出当前脚本文件，返回到执行栈的上一层`load`之后。
 
+### file.read
+
+`file.read #128[0], "F:\test.log"`——将F:\test.log文件的字节从头读取至内存空间`#128[0]`中，文件长度不足时以0填充，超出时截断。
+
+### file.size
+
+`file.size $8[0], "F:\test.log"`——将F:\test.log文件的大小存入整型内存空间`$8[0]`中，给定整型变量长度不足时报错。
+
+### file.write
+
+`file.write #128[0], "F:\test.log"`——将内存空间`#128[0]`的字节写入F:\test.log文件中，文件存在时覆盖写入，不存在时新建文件。
+
 ### fill
 
 `fill $8[0], 0`——将整型内存空间`$8[0]`的每个字节用0填充；
@@ -225,6 +237,52 @@
 `fill @ram_all, 0`——将整个内存可用空间用0填充，包括所有变量值；
 
 `fill @ram_all, 000000FFH`——将整个内存可用空间按给定四个字节填充，1个255后跟3个0，循环填充。
+
+## G
+
+### getdatestr
+
+`getdatestr`——将当前时间以`yyyy-mm-dd`的格式输出在屏幕上；
+
+`getdatestr #32[0]`——将当前时间以`yyyy-mm-dd`的格式存入字符型内存空间`#32[0]`中；
+
+`getdatestr date_str`——将当前时间以`yyyy-mm-dd`的格式存入字符型变量`date_str`中；
+
+`getdatestr date_str, -d`——将当前时间以`yyyy-mm-dd`的格式存入字符型变量`date_str`中，与无参数时效果相同；
+
+`getdatestr date_str, -D`——将当前时间以`yyyy-mm-dd HH:MM:SS`的格式存入字符型变量`date_str`中；
+
+`getdatestr date_str, -f`——将当前时间以`yyyy-mm-dd`的格式存入字符型变量`date_str`中，与无参数时效果相同；
+
+`getdatestr date_str, -F`——将当前时间以`yyyy-mm-dd HH_MM_SS`的格式存入字符型变量`date_str`中；
+
+给定字符串内存空间长度不足时不赋值并报错。
+
+### gettimer
+
+`gettimer`——将任务计时器的毫秒数输出在屏幕上；
+
+`gettimer $4[12]`——将任务计时器的毫秒数存入整型内存空间`$4[12]`中；
+
+`gettimer t0`——将任务计时器的毫秒数存入整型变量`t0`中。
+
+### gettimestr
+
+`gettimestr`——将当前时间以`HH:MM:SS`的格式输出在屏幕上；
+
+`gettimestr #32[0]`——将当前时间以`HH:MM:SS`的格式存入字符型内存空间`#32[0]`中；
+
+`gettimestr time_str`——将当前时间以`HH:MM:SS`的格式存入字符型变量`time_str`中；
+
+`gettimestr time_str, -d`——将当前时间以`HH:MM:SS`的格式存入字符型变量`time_str`中，与无参数时效果相同；
+
+`gettimestr time_str, -D`——将当前时间以`yyyy-mm-dd HH:MM:SS`的格式存入字符型变量`time_str`中；
+
+`gettimestr time_str, -f`——将当前时间以`HH_MM_SS`的格式存入字符型变量`time_str`中；
+
+`gettimestr time_str, -F`——将当前时间以`yyyy-mm-dd HH_MM_SS`的格式存入字符型变量`time_str`中；
+
+给定字符串内存空间长度不足时不赋值并报错。
 
 ## H
 
@@ -298,7 +356,7 @@
 
 ### loop
 
-`loop :addr, 100`——跳转到`addr`的下一行，并将这一行的计数器+1，当计数器等于100时不跳转到`addr`下一行，而是继续执行本行的下一行；
+`loop :addr, 100`——跳转到`addr:`的下一行，并将这一行的计数器+1，当计数器等于100时不跳转到`addr`下一行，而是继续执行本行的下一行；
 
 `loop`在预编译时会将`addr:`所在行替换为`init`+这一行的地址。
 
@@ -502,6 +560,16 @@
 
 ## S
 
+### settimer
+
+`settimer`——将任务计时器初始化为0毫秒；
+
+`settimer 1000`——将任务计时器初始化为1000毫秒；
+
+`settimer $4[12]`——将任务计时器的毫秒数修改为整型内存空间`$4[12]`的值；
+
+`settimer t0`——将任务计时器的毫秒数修改为整型变量`t0`的值。
+
 ### sleep
 
 `sleep 1000`——使用计时器延时等待1000毫秒；
@@ -541,6 +609,54 @@
 `swap mem`——将变量`mem`的每个字节倒序。
 
 ## T
+
+### task.broadcast
+
+`task.broadcast #32[0]`——将内存空间`#32[0]`的数据广播给所有启用监听的任务；
+
+`task.broadcast mem`——将变量`mem`的数据广播给所有启用监听的任务。
+
+### task.disable
+
+`task.disbale`——停用跨任务消息监听，并将在屏幕上输出提示信息；
+
+`task.disbale -q`——停用跨任务消息监听，不在屏幕显示提示。
+
+### task.enable
+
+`task.enbale`——启用跨任务消息监听，并将当前任务ID输出在屏幕上；
+
+`task.enbale -q`——启用跨任务消息监听，不在屏幕显示提示；
+
+`task.enable #38[0]`——启用跨任务消息监听，并将任务ID保存在字符型内存空间`#38[0]`中；
+
+`task.enable taskId`——启用跨任务消息监听，并将任务ID保存在字符型变量`taskId`中；
+
+给定变量长度不足时监听仍然开启，但变量赋值为0。
+
+### task.read
+
+`task.read #32[0]`——从自己的跨任务协同消息队列中读取第1条字节数据，将数据保存在内存空间`#32[0]`中，变量长度不足时不会保存，消息会被丢弃并报错；
+
+`task.read #32[0], #38[32]`——从自己的跨任务协同消息队列中读取第1条字节数据，将数据保存在内存空间`#32[0]`中，并将消息来源的任务ID保存在`#38[32]`中，变量长度不足时不会保存，消息会被丢弃并报错；
+
+`task.read mem, source_id`——从自己的跨任务协同消息队列中读取第1条字节数据保存给变量`mem`中，消息来源的任务ID保存在变量`source_id`中。
+
+### task.send
+
+`task.send #32[0], @self_id`——向自己的跨任务协同消息队列发送内存空间`#32[0]`的字节数据；
+
+`task.send #32[0], "{3B6EC950-4E8F-45C5-9ABF-B9FFD4F0A306}"`——向一个有具体ID的任务发送内存空间`#32[0]`的字节数据；
+
+`task.send mem, target_id`——向ID为`target_id`的任务发送变量`mem`中的字节数据。
+
+### task.wait
+
+`task.wait :addr`——原地等待，收到多任务协同消息后压栈跳转到`addr:`的下一行；
+
+`task.wait :addr, 5000`——原地等待5000毫秒，期间收到多任务协同消息后压栈跳转到`addr:`的下一行，未收到消息则往下执行；
+
+`task.wait :addr, 5000, 500`——原地等待5000毫秒，每500毫秒时检查是否收到多任务协同消息，根据收到消息情况压栈跳转或往下执行。
 
 ### tmscm
 
@@ -589,3 +705,13 @@
 ### version
 
 `version`——在屏幕输出解释器的版本信息。
+
+## W
+
+### waittimer
+
+`waittimer 1000`——暂停任务直到任务计时器大于1000毫秒；
+
+`waittimer $4[12]`——暂停任务直到任务计时器大于整型内存空间`$4[12]`中的毫秒数；
+
+`waittimer t0`——暂停任务直到任务计时器大于整型变量`t0`中的毫秒数。
