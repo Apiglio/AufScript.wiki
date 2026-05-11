@@ -344,6 +344,27 @@
 
 这个指令用于配合`loop`，在预编译期自动生成，通常不需要单独使用。
 
+### inspect
+
+`inspect param`——将参数`param`用尽可能多的方式尝试解析并输出解析成功的结果；
+
+`inspect 12.3`——格式如下：
+
+``` text
+Inspect "12.3":
+  string  = "12.3"
+  float   = 12.3
+  integer = 12
+```
+
+`inspect @line[+2]`——写在第3行时输出格式如下：
+
+``` text
+Inspect "&"@@@@@@@@@@@@@@@B"":
+  line   = 5
+  offset = +2
+```
+
 ## J
 
 ### jmp
