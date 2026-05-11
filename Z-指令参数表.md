@@ -302,7 +302,18 @@
 
 ### help
 
-`help`——在屏幕输出所有指令的帮助信息；
+`help`——在屏幕输出所有指令的帮助信息，形式如下：
+
+``` text
+Command List:
+version          显示解释器版本号
+help             显示帮助    
+operators        显示运算符
+deflist          显示定义列表           
+tmcsm            耗时分析报告（需跟随代码执行，单独执行无效）      
+sleep n          等待n毫秒   
+...
+```
 
 `help print`——在屏幕中输出`print`指令的详细帮助信息。
 
@@ -390,6 +401,19 @@ Inspect "&"@@@@@@@@@@@@@@@B"":
 `len #128[4], ~4[0]`——计算字符型内存空间`#128[4]`的实际字节长度并赋值给浮点型内存空间`~4[0]`；
 
 注意第1个参数是字符串，可以是立即数；第2个参数必须是内存空间或变量。
+
+### lnstt
+
+`lnstt`——在屏幕上输出每一行计数器的值，形式如下：
+
+``` text
+Line Status Values:
+0	init &"@@@@@@@@@@@@@@@C","loo"
+0	 print "A"
+0	 println
+3	loop &"@@@@@@@@@@@@@@@A",3
+0	lnstt
+```
 
 ### load
 
@@ -494,6 +518,10 @@ Inspect "&"@@@@@@@@@@@@@@@B"":
 ### of
 
 `of "F/temp.log"`——之后的屏幕输出写入f:/temp.log文件。
+
+### operators
+
+`operators`——在屏幕上输出所有运算符的帮助信息。
 
 ### os
 
@@ -648,6 +676,19 @@ Inspect "&"@@@@@@@@@@@@@@@B"":
 `settimer $4[12]`——将任务计时器的毫秒数修改为整型内存空间`$4[12]`的值；
 
 `settimer t0`——将任务计时器的毫秒数修改为整型变量`t0`的值。
+
+### skstt
+
+`skstt`——在屏幕上输出当前栈的层数和各层信息，形式如下：
+
+``` text
+Stack Status By Level:
+0	Line 10	File ""
+1	Line 83	File ""
+2	Line 5	File "F:\test.auf"
+3	Line 23	File "F:\test.auf"
+4	Line 3	File "F:\skill\a.auf"
+```
 
 ### shl
 
