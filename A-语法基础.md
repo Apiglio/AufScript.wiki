@@ -389,6 +389,26 @@ if a > 50 else println "a<=50"
 a<=50
 ```
 
+由于`if ... else` 结构包含不同分支，因此子句内不应出现`loop`和`enum`这类会修改当前行计数器的指令。
+
+``` asm
+define a, $4[0]
+mov a, 9
+loo:
+  sub a, 1
+lo2:
+  print a, " "
+if a > 8 loop :lo2, 3 else loop :loo, 5
+println 
+```
+
+输出：
+
+``` text
+[In "" Line 7]  if a > 8 loop &"@@@@@@@@@@@@@@@D" 3 else loop &"@@@@@@@@@@@@@@@B" 5
+警告：if子句内不应包含loop指令！
+```
+
 # A5 变量循环结构
 
 ## A5.1 迭代循环
