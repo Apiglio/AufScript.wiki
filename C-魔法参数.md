@@ -29,6 +29,35 @@ println @self_id
 {0AC93496-BDBD-461D-BBF7-398B8864DAA9}
 ```
 
+## C1.3 @path
+
+返回解释器所在路径。
+
+``` asm
+println "软件路径：", @path
+```
+
+输出：
+
+``` text
+软件路径：K:\pascal\AufScript\
+```
+
+## C1.4 @level_path
+
+返回当前脚本所在的路径。
+
+``` asm
+[]
+println "当前路径：", @level_path
+```
+
+输出：
+
+``` text
+当前路径：script_test\testing_dict\core\Levels\
+```
+
 # C2 环境变量
 
 所有环境变量可以通过形如`@k[i]`的形式调用：
