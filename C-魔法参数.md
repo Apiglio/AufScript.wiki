@@ -48,7 +48,7 @@ println "软件路径：", @path
 返回当前脚本所在的路径。
 
 ``` asm
-[]
+[script_test\testing_dict\core\Levels\test.auf]
 println "当前路径：", @level_path
 ```
 
