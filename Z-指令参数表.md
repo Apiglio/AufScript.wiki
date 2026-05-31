@@ -186,9 +186,9 @@
 
 `deldef a, -global`——将全局宏定义`a`删除；
 
-`deldef a, b, c`——将局部宏定义或局部变量`a`、`b`和`a`删除；
+`deldef a, b, c`——将局部宏定义或局部变量`a`、`b`和`c`删除；
 
-`deldef a, b, c, -global`——将全局宏定义`a`、`b`和`a`删除。
+`deldef a, b, c, -global`——将全局宏定义`a`、`b`和`c`删除。
 
 ### div
 
