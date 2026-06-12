@@ -147,6 +147,8 @@ abs(-9) = 9
 
 ## C3.2 @next和@prev
 
+***不推荐使用。 ***
+
 同样出于节约标签命名的目的，以及提供额外的跳转可读性，AufScript可以通过`@next[query]`和`@prev[query]`指代当前行向后或向前符合条件的第一行行地址。
 
 ``` asm
@@ -196,7 +198,59 @@ loop :loo, 1
 
 带`@`的宏定义会在第一次执行时静态解析，因此虽然第5行修改了宏定义`staticDef`，第4行已经在第1次执行时用`"静态"`替换了`@staticDef`。
 
-## C4.2 指令与运算符的别名
+## C4.2 脚本文件内的静态宏定义
+
+使用`load`调用脚本时，会在第一次加载脚本时替换静态宏定义，多次`load`同一个脚本文件时由于脚本使用缓存而不重新加载，即使静态宏定义改变，也不会改变脚本中已经替换的部分：
+
+``` asm
+define ep, "L:/wow/tmptmp/test.auf"
+var char mem, 128
+mov mem, "println @a"
+file.write mem, ep
+unvar mem
+
+define a, "修改前"
+load ep
+deldef a
+
+define a, "修改后"
+load ep
+deldef a
+```
+
+输出：
+
+``` text
+修改前
+修改前
+```
+
+如果需要在调用时重新解析静态宏定义，需要使用`-reload`参数重载：
+
+``` asm
+define ep, "L:/wow/tmptmp/test.auf"
+var char mem, 128
+mov mem, "println @a"
+file.write mem, ep
+unvar mem
+
+define a, "修改前"
+load ep, -reload
+deldef a
+
+define a, "修改后"
+load ep, -reload
+deldef a
+```
+
+输出：
+
+``` text
+修改前
+修改后
+```
+
+## C4.3 指令与运算符的别名
 
 静态宏定义是创建指令和运算符别名的唯一方法。
 
