@@ -425,7 +425,9 @@ Line Status Values:
 
 ### load
 
-`load "f:\task-01.auf"`——执行脚本文件f:\task-01.auf，这个脚本文件执行结束后继续执行下一行。
+`load "f:\task-01.auf"`——执行脚本文件f:\task-01.auf，这个脚本文件执行结束后继续执行下一行，如果先前运行过这个文件，不会重新加载文件内容；
+
+`load "f:\task-01.auf" -reload`——执行脚本文件f:\task-01.auf，这个脚本文件执行结束后继续执行下一行，运行前始终覆盖加载脚本。
 
 ### loop
 
