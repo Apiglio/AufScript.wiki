@@ -1,0 +1,61 @@
+var int shp
+cav.clear
+cav.add_line shp,  50,  50, 150,  50
+cav.add_line shp,  50, 100, 150, 100
+cav.add_line shp,  50, 150, 150, 150
+cav.add_line shp, 100,  25, 100, 175
+cav.refresh
+unvar shp
+
+cav.screenshot "images/add_line.svg"
+
+
+
+var int shp
+cav.clear
+cav.add_rect shp,  50,  50, 150, 150
+cav.add_rect shp, 100, 100, 200, 200
+cav.add_rect shp, 250,  50, 275,  75
+cav.add_rect shp, 275,  75, 300, 100
+cav.refresh
+unvar shp
+
+cav.screenshot "images/add_rect.svg"
+
+
+
+var int shp
+cav.clear
+cav.add_point shp, 100, 100,  30
+cav.add_point shp, 150, 100,  30
+cav.add_point shp, 100, 150,  30
+cav.add_point shp, 150, 150,  30
+cav.refresh
+unvar shp
+
+cav.screenshot "images/add_point.svg"
+
+
+
+var int shp
+cav.clear
+cav.add_text shp,  50,  50, "A", 30
+cav.add_text shp, 100,  50, "T", 30
+cav.add_text shp,  50, 100, "C", 30
+cav.add_text shp, 100, 100, "G", 30
+cav.refresh
+unvar shp
+
+cav.screenshot "images/add_text.svg"
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+<svg width="320" height="240" xmlns="http://www.w3.org/2000/svg">
+  <polyline points="50,50 150,50 " style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></polyline>
+  <polyline points="50,100 150,100 " style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></polyline>
+  <polyline points="50,150 150,150 " style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></polyline>
+  <polyline points="100,25 100,175 " style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></polyline>
+</svg>
