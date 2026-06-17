@@ -1,6 +1,6 @@
 <svg width="320" height="240" xmlns="http://www.w3.org/2000/svg">
-  <text x="50" y="50" textLength="-1" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:0">A</text>
-  <text x="100" y="50" textLength="-1" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:0">T</text>
-  <text x="50" y="100" textLength="-1" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:0">C</text>
-  <text x="100" y="100" textLength="-1" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:0">G</text>
+  <text x="50" y="50" textLength="-1" text-anchor="middle" paint-order="stroke fill" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:1">A</text>
+  <text x="100" y="50" textLength="-1" text-anchor="middle" paint-order="stroke fill" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:1">T</text>
+  <text x="50" y="100" textLength="-1" text-anchor="middle" paint-order="stroke fill" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:1">C</text>
+  <text x="100" y="100" textLength="-1" text-anchor="middle" paint-order="stroke fill" style="font-size:30;fill:#008000FF;stroke:#FFFFFFFF;stroke-width:1">G</text>
 </svg>
