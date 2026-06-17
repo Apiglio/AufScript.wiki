@@ -50,11 +50,32 @@ cav.screenshot "images/add_text.svg"
 
 
 
+var int shp
+cav.clear
+cav.add_text shp,  150,  75, "AufScript", 20
+cav.add_text shp,  150, 125, "Canvas Module", 20
+cav.refresh
+unvar shp
+cav.list    
+
+cav.screenshot "images/cav_list.svg"
 
 
 
+var int sp1
+var int sp2
+var int sp3
+var int sp4
+cav.clear
+cav.add_point sp1,  50, 72, 30
+cav.add_point sp2, 100, 72, 30
+cav.add_point sp3, 150, 72, 30
+cav.add_point sp4, 200, 72, 30
+cav.to_top sp2
+cav.refresh
+unvar sp1, sp2, sp3, sp4 
 
-
+cav.screenshot "images/to_top.svg"
 
 
 

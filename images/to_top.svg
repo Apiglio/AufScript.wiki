@@ -1,0 +1,6 @@
+<svg width="320" height="240" xmlns="http://www.w3.org/2000/svg">
+  <ellipse rx="30" ry="30" cx="50" cy="72" style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></ellipse>
+  <ellipse rx="30" ry="30" cx="150" cy="72" style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></ellipse>
+  <ellipse rx="30" ry="30" cx="200" cy="72" style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></ellipse>
+  <ellipse rx="30" ry="30" cx="100" cy="72" style="fill:#008000FF;stroke:#000000FF;stroke-width:1"></ellipse>
+</svg>
