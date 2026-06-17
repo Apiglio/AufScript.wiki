@@ -26,10 +26,10 @@ cav.screenshot "images/add_rect.svg"
 
 var int shp
 cav.clear
-cav.add_point shp, 100, 100,  30
-cav.add_point shp, 150, 100,  30
-cav.add_point shp, 100, 150,  30
-cav.add_point shp, 150, 150,  30
+cav.add_point shp,  50, 72, 30
+cav.add_point shp, 100, 72, 30
+cav.add_point shp, 150, 72, 30
+cav.add_point shp, 200, 72, 30
 cav.refresh
 unvar shp
 
