@@ -279,7 +279,7 @@ var int num 4
 mov line, ""
 mov num, 0
 loo:
-  str letter, num
+  mov letter, num
   cat line, letter
   add num, 1
 loop :loo, 9
@@ -294,7 +294,7 @@ unvar num
 ``` text
 0123456789
 ```
-以上代码中`str`指令将整型、浮点型变量转换为字符串值，`cat`指令将第2个字符串参数追加在第1个字符串参数之后。
+以上代码中`loo:`的下一行`mov`指令将整型、浮点型变量转换为字符串值，`cat`指令将第2个字符串参数追加在第1个字符串参数之后。
 
 # A4 分支结构
 
@@ -437,18 +437,18 @@ unvar i
 
 ``` asm
 var string s 20
-var int l 4
+var int L 4
 
 mov s, "AufScript"
 while_loop:
   println s
-  len s, l
-  sub l, 1
-  mid s, 1, l
+  len s, L
+  sub L, 1
+  mid s, 0, L
 if "A" in s jmp :while_loop
 
 unvar s
-unvar l 
+unvar L 
 ```
 
 输出：
@@ -507,7 +507,7 @@ end
 hello_name:
   print "您好，", name, "！"
   mov surname, name
-  mid surname, 1, 3
+  mid surname, 0, 3
   println "您姓", surname, "。"
 ret
 ```
