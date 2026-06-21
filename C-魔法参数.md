@@ -72,7 +72,7 @@ print @kernel[raise_err]
 0
 ```
 
-也可以通过`set k[i], v`的形式修改：
+也可以通过`set @k[i], v`的形式修改：
 
 ``` asm
 set @kernel[raise_err], 0
