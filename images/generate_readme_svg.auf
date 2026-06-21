@@ -79,4 +79,53 @@ cav.screenshot "images/to_top.svg"
 
 
 
+var int shp
+cav.clear
+cav.add_rect  shp,  50,  50, 150, 150
+cav.set_style shp, "fill-color", 0000FFH
+cav.add_rect  shp, 200,  50, 300, 150
+cav.set_style shp, "fill-color", 0FF0000H
+cav.refresh
+unvar shp
+
+cav.screenshot "images/fill.svg"     
+
+
+
+var int shp
+cav.clear
+cav.add_rect  shp,   50,  50, 150, 150
+cav.set_style shp, "border-color", 0000FFH
+cav.set_style shp, "border-width", 2
+cav.add_rect  shp,  120, 100, 220, 200
+cav.set_style shp, "border-color", 00FF00H
+cav.set_style shp, "border-width", 4
+cav.add_rect  shp,  190, 50, 290, 150
+cav.set_style shp, "border-color", 0FF0000H
+cav.set_style shp, "border-width", 6
+cav.refresh
+unvar shp
+
+cav.screenshot "images/border.svg"
+
+
+
+var int shp
+cav.clear
+cav.add_rect  shp,    0,   0, 200, 200
+cav.add_text  shp   50,   50, "测试", 20
+cav.set_style shp, "stroke-color", 0000FFH
+cav.set_style shp, "stroke-width", 2
+cav.add_text  shp  150,  150, "测试", 20
+cav.set_style shp, "stroke-color", 00FF00H
+cav.set_style shp, "stroke-width", 3
+cav.add_text  shp  150,  50, "测试", 20
+cav.set_style shp, "stroke-color", 0FF0000H
+cav.set_style shp, "stroke-width", 4
+cav.refresh
+unvar shp
+
+cav.screenshot "images/stroke.svg"
+
+
 
