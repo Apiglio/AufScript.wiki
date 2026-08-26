@@ -46,6 +46,18 @@
 
 ### M4A-2.2.2 主动登出 logout
 
+任务长时间无动作时，服务器可以将其清退，除此之外，联机任务也可以主动从服务器登出。通过`logout`实现登出，至少需要两个参数：`sender-id`和`task-token`，即该任务的唯一性标记和其与服务器通信时的密钥。如果提供的任务ID符合要求且密钥正确，服务器会登出该任务并返回成功标记`"result":"SUCCESS"`。
+
+``` curl
+-X POST http://{host}:15616/logout
+-d {
+    "sender-id" : "{12345678-1234-1234-1234-123456789ABC}",
+    "task-token" : "A37B36037E5A"
+}
+->
+{"result":"SUCCESS"}
+```
+
 ### M4A-2.2.3 查询任务 tasklist
 
 ### M4A-2.2.4 建立连接 connect
