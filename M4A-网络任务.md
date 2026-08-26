@@ -31,6 +31,19 @@
 
 ### M4A-2.2.1 任务登录 login
 
+每一个联机任务在执行`task.enable`时都会创建一个任务ID，通过`login`在服务器中登陆，以便让其他任务可以判断它是否可接收消息。登录至少需要三个参数：`sender-id`、`name`和`prompt`，分别表示任务的唯一性标记、任务名称和其他任务发送消息时需要额外提供的口令。如果提供的任务ID符合要求且没有重复，服务器会返回成功标记`"result":"SUCCESS"`以及该任务与服务器通信时的密钥`task-token`。
+
+``` curl
+-X POST http://{host}:15616/login
+-d {
+    "sender-id" : "{12345678-1234-1234-1234-123456789ABC}",
+    "name" : "AufTask #002",
+    "prompt" : "消息放行口令"
+}
+->
+{"result":"SUCCESS", "task-token":"A37B36037E5A"}
+```
+
 ### M4A-2.2.2 主动登出 logout
 
 ### M4A-2.2.3 查询任务 tasklist
