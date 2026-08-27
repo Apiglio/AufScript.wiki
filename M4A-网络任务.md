@@ -58,7 +58,29 @@
 {"result":"SUCCESS"}
 ```
 
+注意，执行`task.disable`正常情况不会主动登出，这样可以保证具体一个任务短时间禁用后再启用时任务ID发生变化。任务随程序一并释放时会主动登出。
+
 ### M4A-2.2.3 查询任务 tasklist
+
+登录在服务器的任务可以查询网络上还有哪些任务可以访问，执行`task.list`时会将结果输出在屏幕上或报错在数组中。
+
+``` curl
+-X POST http://{host}:15616/tasklist
+-d {
+    "target-id" : "{12345678-1234-1234-1234-123456789ABC}",
+    "task-token" : "A37B36037E5A"
+}
+->
+{
+    "result":"SUCCESS",
+    "messages":[
+    {
+        "name" : "AufTask #001",
+        "guid" : "{013CE283-65D3-4D4D-97B8-F9C97764698D}"
+    },
+    ...
+]}
+```
 
 ### M4A-2.2.4 建立连接 connect
 
