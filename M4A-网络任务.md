@@ -122,7 +122,7 @@
 -d {
     "sender-id" : "{12345678-1234-1234-1234-123456789ABC}",
     "target-id" : "{42381642-befa-03f4-8888-7a2f4bbe3125}",
-    "task-token" : "A37B36037E5A"
+    "task-token" : "A37B36037E5A",
     "pass" : "接收方口令",
     "data" : "消息内容",
     "code" : 0
