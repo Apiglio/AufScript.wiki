@@ -31,7 +31,7 @@
 
 ### M4A-2.2.1 任务登录 login
 
-每一个联机任务在执行`task.enable`时都会创建一个任务ID，通过`login`在服务器中登陆，以便让其他任务可以判断它是否可接收消息。登录至少需要三个参数：`sender-id`、`name`和`prompt`，分别表示任务的唯一性标记、任务名称和其他任务发送消息时需要额外提供的口令。如果提供的任务ID符合要求且没有重复，服务器会返回成功标记`"result":"SUCCESS"`以及该任务与服务器通信时的密钥`task-token`。
+每一个联机任务在执行`task.enable`时都会创建一个任务ID，通过`login`在服务器中登陆，以便让其他任务可以判断它是否可接收消息。登录需要至少3个参数：`sender-id`、`name`和`prompt`，分别表示任务的唯一性标记、任务名称和其他任务发送消息时需要额外提供的口令。如果提供的任务ID符合要求且没有重复，服务器会返回成功标记`"result":"SUCCESS"`以及该任务与服务器通信时的密钥`task-token`。
 
 ``` curl
 -X POST http://{host}:15616/login
@@ -46,7 +46,7 @@
 
 ### M4A-2.2.2 主动登出 logout
 
-任务长时间无动作时，服务器可以将其清退，除此之外，联机任务也可以主动从服务器登出。通过`logout`实现登出，至少需要两个参数：`sender-id`和`task-token`，即该任务的唯一性标记和其与服务器通信时的密钥。如果提供的任务ID符合要求且密钥正确，服务器会登出该任务并返回成功标记`"result":"SUCCESS"`。
+任务长时间无动作时，服务器可以将其清退，除此之外，联机任务也可以主动从服务器登出。通过`logout`实现登出，至少需要2个参数：`sender-id`和`task-token`，即该任务的唯一性标记和其与服务器通信时的密钥。如果提供的任务ID符合要求且密钥正确，服务器会登出该任务并返回成功标记`"result":"SUCCESS"`。
 
 ``` curl
 -X POST http://{host}:15616/logout
@@ -60,9 +60,28 @@
 
 注意，执行`task.disable`正常情况不会主动登出，这样可以保证具体一个任务短时间禁用后再启用时任务ID发生变化。任务随程序一并释放时会主动登出。
 
-### M4A-2.2.3 查询任务 tasklist
+### M4A-2.2.3 更新元数据 upd_meta
 
-登录在服务器的任务可以查询网络上还有哪些任务可以访问，执行`task.list`时会将结果输出在屏幕上或报错在数组中。
+每个任务包含多个元数据信息，可以通过`upd_meta`实现修改登出，需要4个参数：`target-id`、`task-token`、`key`和`value`。如果提供的任务ID符合要求、密钥正确并且`key`是有效的元数据标签，服务器会修改该任务的元数据并返回成功标记`"result":"SUCCESS"`。
+
+``` curl
+-X POST http://{host}:15616/upd_meta
+-d {
+    "target-id" : "{12345678-1234-1234-1234-123456789ABC}",
+    "task-token" : "A37B36037E5A",
+    "key" : "name",
+    "value" : "新的任务名称"
+}
+->
+{"result":"SUCCESS"}
+```
+
+有效的元数据标签`key`包括：`name`、`prompt`和`task-token`。
+
+
+### M4A-2.2.4 查询任务 tasklist
+
+登录在服务器的任务可以查询网络上还有哪些任务可以访问，执行`task.list`时会将结果输出在屏幕上或报错在数组中。需要2个参数：`target-id`和`task-token`。
 
 ``` curl
 -X POST http://{host}:15616/tasklist
@@ -75,7 +94,7 @@
     "result":"SUCCESS",
     "messages":[
     {
-        "name" : "AufTask #001",
+        "name" : "MessageRountiner Rule 01",
         "guid" : "{013CE283-65D3-4D4D-97B8-F9C97764698D}"
     },
     ...
@@ -83,10 +102,12 @@
 }
 ```
 
-### M4A-2.2.4 建立连接 connect
+默认只返回名称不为空的任务，如需查询名称为空的任务，需要追加参数`allow-empty-name: true`。
 
-### M4A-2.2.5 取消连接 disconnect
+### M4A-2.2.5 发送消息 send
 
-### M4A-2.2.6 发送消息 send
+### M4A-2.2.6 拉取消息 fetch
 
-### M4A-2.2.7 拉取消息 fetch
+### M4A-2.2.7 建立连接 connect
+
+### M4A-2.2.8 取消连接 disconnect
